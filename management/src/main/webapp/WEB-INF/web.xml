@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd"
+         version="5.0">
+
+    <!-- 全局参数 -->
+    <context-param>
+        <param-name>encoding</param-name>
+        <param-value>UTF-8</param-value>
+    </context-param>
+
+    <!-- 编码过滤器 -->
+    <filter>
+        <filter-name>EncodingFilter</filter-name>
+        <filter-class>com.lifegarden.filter.EncodingFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>EncodingFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <!-- 身份验证过滤器 -->
+    <filter>
+        <filter-name>AuthFilter</filter-name>
+        <filter-class>com.lifegarden.filter.AuthFilter</filter-class>
+        <init-param>
+            <param-name>excludePages</param-name>
+            <param-value>/login.jsp,/LoginServlet</param-value>
+        </init-param>
+    </filter>
+    <filter-mapping>
+        <filter-name>AuthFilter</filter-name>
+        <url-pattern>*.jsp</url-pattern>
+        <url-pattern>/TaskServlet</url-pattern>
+        <url-pattern>/SleepLogServlet</url-pattern>
+        <url-pattern>/DiaryServlet</url-pattern>
+    </filter-mapping>
+
+    <!-- 在线用户监听器 -->
+    <listener>
+        <listener-class>com.lifegarden.listener.OnlineListener</listener-class>
+    </listener>
+
+    <!-- Servlet配置 -->
+    <!-- 登录Servlet -->
+    <servlet>
+        <servlet-name>LoginServlet</servlet-name>
+        <servlet-class>com.lifegarden.servlet.LoginServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LoginServlet</servlet-name>
+        <url-pattern>/LoginServlet</url-pattern>
+    </servlet-mapping>
+
+    <!-- 任务管理Servlet -->
+    <servlet>
+        <servlet-name>TaskServlet</servlet-name>
+        <servlet-class>com.lifegarden.servlet.TaskServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>TaskServlet</servlet-name>
+        <url-pattern>/TaskServlet</url-pattern>
+    </servlet-mapping>
+
+    <!-- 睡眠记录Servlet -->
+    <servlet>
+        <servlet-name>SleepLogServlet</servlet-name>
+        <servlet-class>com.lifegarden.servlet.SleepLogServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>SleepLogServlet</servlet-name>
+        <url-pattern>/SleepLogServlet</url-pattern>
+    </servlet-mapping>
+
+    <!-- 日记记录Servlet -->
+    <servlet>
+        <servlet-name>DiaryServlet</servlet-name>
+        <servlet-class>com.lifegarden.servlet.DiaryServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>DiaryServlet</servlet-name>
+        <url-pattern>/DiaryServlet</url-pattern>
+    </servlet-mapping>
+
+    <!-- 欢迎页面 -->
+    <welcome-file-list>
+        <welcome-file>login.jsp</welcome-file>
+    </welcome-file-list>
+
+    <!-- 错误页面 -->
+    <error-page>
+        <error-code>404</error-code>
+        <location>/error.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
+        <location>/error.jsp</location>
+    </error-page>
+</web-app>
